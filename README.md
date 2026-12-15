@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HR Report Checker — first build stage
 
 This local prototype compares the provided EK HR and Saviour report layouts. It accepts Excel `.xls`, Excel `.xlsx`, and `.csv` files. It loads division choices from the uploaded EK HR file, including an **All divisions** option. For the selected division, it matches EK HR rows by employee ID and work date, checks normalized employee names, compares In/Out times with configured tolerances, and exports flagged records.
@@ -51,3 +52,6 @@ The `.xls` reader uses `xlrd` (declared in `requirements.txt`). For Saviour, emp
 - This version does not calculate OT; it compares only In and Out times.
 
 This is an early working foundation. The actual sample exports should be used to confirm whether the header row, worksheets, date formats, and required fields match these assumptions.
+=======
+# hr-report-checker
+>>>>>>> 09d20e58ef7a1f8476aa70d1986ac07ffb5453ec
