@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SID Attendance Check</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">↔</div>
+      <div>
+        <p class="eyebrow">SID · ATTENDANCE RECONCILIATION</p>
+        <h1>HR Report Checker</h1>
+      </div>
+      <div class="user-menu"><span id="current-user">Signed in</span><button id="logout-button" type="button">Sign out</button></div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <h2>Compare the weekly attendance reports</h2>
+        <p>Match employees by ID, check the name, then compare daily In and Out times across EK HR and Saviour.</p>
+      </div>
+    </section>
+
+    <label class="division-control" for="division-select">
+      <span><strong>Select Division</strong><small>Options are read from the uploaded EK HR report.</small></span>
+      <select id="division-select" disabled required>
+        <option value="">Upload EK HR report first</option>
+      </select>
+    </label>
+
+    <form id="compare-form" class="upload-grid">
+      <label class="upload-card" for="report-a">
+        <span class="card-index">REPORT A</span>
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>EK HR report</strong>
+        <span class="upload-hint">Excel or CSV · .xls, .xlsx, .csv</span>
+        <span class="file-name" id="name-a">Choose report file</span>
+        <input id="report-a" name="report_a" type="file" accept=".xls,.xlsx,.csv" required>
+      </label>
+      <div class="versus" aria-hidden="true">VS</div>
+      <label class="upload-card" for="report-b">
+        <span class="card-index">REPORT B</span>
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Saviour report</strong>
+        <span class="upload-hint">Excel or CSV · .xls, .xlsx, .csv</span>
+        <span class="file-name" id="name-b">Choose report file</span>
+        <input id="report-b" name="report_b" type="file" accept=".xls,.xlsx,.csv" required>
+      </label>
+      <button id="compare-button" class="primary-button" type="submit"><span>Compare attendance</span><span aria-hidden="true">→</span></button>
+    </form>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="history-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">SAVED HISTORY</p>
+          <h2>Recent comparisons</h2>
+          <p class="muted">The five latest runs, including both uploaded reports and their results, are saved on this app computer.</p>
+        </div>
+        <button id="refresh-history" class="secondary-button" type="button">Refresh history</button>
+      </div>
+      <div id="history-list" class="history-list"><p class="history-empty">Loading saved comparisons…</p></div>
+    </section>
+
+    <section id="results-section" class="results-section hidden">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COMPARISON RESULTS</p>
+          <h2>Discrepancies to review</h2>
+          <p id="report-names" class="muted"></p>
+        </div>
+        <div class="result-actions">
+          <select id="status-filter" aria-label="Filter results">
+            <option value="flagged">Flagged only</option>
+            <option value="all">All records</option>
+            <option value="Discrepancy">Time discrepancies</option>
+            <option value="Name mismatch">Name mismatches</option>
+            <option value="Scope mismatch">Employees in only one report</option>
+            <option value="Missing from EK HR">Missing from EK HR</option>
+            <option value="Missing from Saviour">Missing from Saviour</option>
+            <option value="Review required">Review required</option>
+            <option value="Match">Matches</option>
+          </select>
+          <button id="export-button" class="secondary-button" type="button">Export flags</button>
+        </div>
+      </div>
+
+      <div id="summary-cards" class="summary-grid"></div>
+      <div id="scope-note" class="scope-note hidden"></div>
+      <div class="rules-note"><strong>Rules:</strong> employee ID first; normalized name must agree before time comparison. In time tolerance: 15 minutes. Out time tolerance: 30 minutes. Differences equal to the limit pass.</div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th>Status</th><th>Employee ID</th><th>Date</th><th>EK HR name</th><th>Saviour name</th>
+              <th>EK In</th><th>Saviour In</th><th>In Δ</th><th>EK Out</th><th>Saviour Out</th><th>Out Δ</th><th>Details</th>
+            </tr></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state hidden">No records match this filter.</div>
+      </div>
+      <p id="result-count" class="result-count"></p>
+    </section>
+
+    <footer>History includes the source files and results in a local SQLite database. This prototype does not encrypt that database or require user sign-in.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · HR Report Checker</title>
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="login-shell">
+    <div class="login-brand">
+      <div class="brand-mark" aria-hidden="true">↔</div>
+      <div><p class="eyebrow">SID · ATTENDANCE RECONCILIATION</p><h1>HR Report Checker</h1></div>
+    </div>
+    <section class="login-card">
+      <p class="eyebrow">SECURE ACCESS</p>
+      <h2>Sign in</h2>
+      <p class="intro-copy">Use your HR Report Checker account to continue.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="login-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+      <div id="setup-note" class="setup-note hidden"></div>
+    </section>
+    <footer>Accounts are managed by the app administrator.</footer>
+  </main>
+  <script src="/login.js"></script>
+</body>
+</html>

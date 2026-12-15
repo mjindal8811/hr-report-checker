@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+
+# Local HR source files and comparison history may contain employee data.
+Sample Data/
+data/history.sqlite3
